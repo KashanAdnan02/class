@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advanced JavaScript Concepts</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial; padding: 20px; line-height: 1.6; }
+    h1, h2 { color: #333; }
+    .card { border: 1px solid #ddd; padding: 15px; margin: 15px 0; border-radius: 10px; }
+    code { background: #f4f4f4; padding: 5px; display: block; }
+  </style>
+</head>
+<body>
+
+<h1>Advanced JavaScript Concepts</h1>
+
+<div class="card">
+<h2>Synchronous vs Asynchronous</h2>
+<p><b>Synchronous:</b> Code runs line by line.</p>
+<p><b>Asynchronous:</b> Code runs without blocking execution.</p>
+<code>
+console.log("Start");
+setTimeout(() => console.log("Async"), 1000);
+console.log("End");
+</code>
+</div>
+
+<div class="card">
+<h2>Web APIs</h2>
+<p>Browser-provided features like setTimeout, DOM, fetch.</p>
+<code>
+setTimeout(() => console.log("Web API"), 2000);
+</code>
+</div>
+
+<div class="card">
+<h2>Event Loop</h2>
+<p>Manages execution of call stack and callback queue.</p>
+<canvas id="eventLoopChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Callback Functions</h2>
+<code>
+function greet(name, callback) {
+  console.log("Hi " + name);
+  callback();
+}
+
+greet("Kashan", () => console.log("Callback executed"));
+</code>
+</div>
+
+<div class="card">
+<h2>Callback Hell</h2>
+<code>
+setTimeout(() => {
+  console.log("1");
+  setTimeout(() => {
+    console.log("2");
+    setTimeout(() => console.log("3"), 1000);
+  }, 1000);
+}, 1000);
+</code>
+</div>
+
+<div class="card">
+<h2>Promises</h2>
+<code>
+let promise = new Promise((resolve, reject) => {
+  let success = true;
+  success ? resolve("Done") : reject("Error");
+});
+
+promise.then(res => console.log(res)).catch(err => console.log(err));
+</code>
+</div>
+
+<div class="card">
+<h2>Async/Await</h2>
+<code>
+async function fetchData() {
+  let res = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+  let data = await res.json();
+  console.log(data);
+}
+fetchData();
+</code>
+</div>
+
+<div class="card">
+<h2>Try/Catch Error Handling</h2>
+<code>
+try {
+  throw new Error("Something went wrong");
+} catch (err) {
+  console.log(err.message);
+}
+</code>
+</div>
+
+<script>
+const ctx = document.getElementById('eventLoopChart');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['Call Stack', 'Web APIs', 'Callback Queue', 'Event Loop'],
+    datasets: [{
+      label: 'Flow',
+      data: [1, 2, 3, 4]
+    }]
+  }
+});
+</script>
+
+</body>
+</html>
